@@ -28,7 +28,7 @@ module.exports = async (req, res) => {
       error: {
         code: "DATABASE_ERROR",
         message:
-          "Không thể kết nối cơ sở dữ liệu. Vui lòng cấu hình biến môi trường MONGODB_URI trên Vercel.",
+          "Không thể kết nối cơ sở dữ liệu. Hãy cấu hình biến môi trường MONGODB_URI trên Vercel.",
       },
     });
   }
