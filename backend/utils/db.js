@@ -7,6 +7,9 @@ let memoryServer = null;
 async function connectDatabase() {
   const uri = (process.env.MONGODB_URI || "").trim();
   if (!uri || uri === "memory") {
+    if (process.env.VERCEL) {
+      throw new Error("MONGODB_URI chưa được cấu hình trên Vercel.");
+    }
     const { MongoMemoryServer } = require("mongodb-memory-server");
     memoryServer = await MongoMemoryServer.create();
     const memUri = memoryServer.getUri("it4409_rbac");
